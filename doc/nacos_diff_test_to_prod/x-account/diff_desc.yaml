@@ -1,0 +1,70 @@
+x-account.yaml:
+  added:
+    operation-manager.diagnosis.labels:
+      pingHosts: 'x.ai'
+      digHosts: 'x.ai'
+
+
+
+  modified:
+    operation-manager.data-publish.current-env:
+      before: PROD
+      after: TEST
+    redisson.singleServerConfig.connectionPoolSize:
+      before: 32
+      after: 5
+    redisson.singleServerConfig.timeout:
+      before: 300
+      after: 3000
+    redisson.singleServerConfig.idleConnectionTimeout:
+      before: 10000
+      after: 1000
+    redisson.singleServerConfig.subscriptionConnectionPoolSize:
+      before: 35
+      after: 10
+    spring.redis.host:
+      before: redis.company.com
+      after: redis.company.com
+    spring.datasource.global.username:
+      before: x_user_prod
+      after: x_user
+    spring.datasource.global.jdbc-url:
+      before: jdbc:postgresql://prod.pg.common.company.com:5432/db_op?sslmode=disable&stringtype=unspecified
+      after: jdbc:postgresql://pg.company.com:5432/db_op?sslmode=disable&stringtype=unspecified
+    spring.datasource.global.password:
+      before: 222222
+      after: 11111111
+    spring.datasource.pay.username:
+      before: x_user_prod
+      after: x_user
+    spring.datasource.pay.jdbc-url:
+      before: jdbc:mysql://dorisdb.company.com:9030/db_ods?useUnicode=true&characterEncoding=UTF-8
+      after: jdbc:mysql://dorisdb.company.com:9030/db_ods?useUnicode=true&characterEncoding=UTF-8
+    spring.datasource.pay.password:
+      before: 222222
+      after: 1111111
+    spring.servlet.multipart.max-request-size:
+      before: 20MB
+      after: 10MB
+    spring.servlet.multipart.max-file-size:
+      before: 20MB
+      after: 10MB
+    spring.rabbitmq.host:
+      before: rabbitmq.company.com
+      after: rabbitmq.company.com
+    spring.rabbitmq.username:
+      before: rabbitmq_user_prod
+      after: rabbitmq_user
+    spring.rabbitmq.password:
+      before: 222222
+      after: 1111111
+    event-hub.kafka.server:
+      before: kafka.company.com:9092
+      after: kafka.company.com:9092
+  deleted:
+    spring.rabbitmq.listener.simple.retry:
+          #时间间隔5秒
+      initial-interval: 5000ms
+      enabled: true
+          #最大重试次数
+      max-attempts: 5

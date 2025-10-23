@@ -1,0 +1,15 @@
+[project]
+name = "nacos-compare"
+version = "0.1.0"
+description = "用于对比nacos配置文件差异，并基于差异生成替换文件"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "loguru>=0.7.3",
+    "pyyaml>=6.0.3",
+    "ruamel-yaml>=0.18.16",
+]
+
+[[tool.uv.index]]
+name = "腾讯云"
+url = "https://mirrors.cloud.tencent.com/pypi/simple/"

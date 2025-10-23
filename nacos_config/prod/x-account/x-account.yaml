@@ -1,0 +1,128 @@
+spring:
+  redis:
+    # 地址
+    host: redis.company.com
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 10
+    # 密码(如没有密码请注释掉)
+    # password:
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl: false
+
+  datasource:
+    ## [通用DataSource]
+    global:
+      jdbc-url: jdbc:postgresql://prod.pg.common.company.com:5432/db_op?sslmode=disable&stringtype=unspecified
+      username: x_user_prod
+      password: 222222
+      driver-class-name: org.postgresql.Driver
+    
+    ## [查询支付测DataSource]
+    pay:
+      # db_ods 需要创建
+      jdbc-url: jdbc:mysql://dorisdb.company.com:9030/db_ods?useUnicode=true&characterEncoding=UTF-8
+      username: x_user_prod
+      password: 222222
+      driver-class-name: com.mysql.cj.jdbc.Driver
+  rabbitmq:
+    username: rabbitmq_user_prod
+    password: 222222
+    host: rabbitmq.company.com
+    port: 5672
+    #确认消息已发送到交换机(Exchange)
+    publisher-confirm-type: correlated
+    #确认消息已发送到队列(Queue)
+    publisher-returns: true
+    listener:
+      simple:
+        #决定被拒绝的消息是否重新入队
+        default-requeue-rejected: true
+        retry:
+          #时间间隔5秒
+          initial-interval: 5000ms
+          enabled: true
+          #最大重试次数
+          max-attempts: 5
+    ssl:
+      enabled: false
+
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+
+    exchanges:
+      role-change-exchange: x.role.change.exchange
+
+
+  config:
+    import:
+      - "optional:nacos:${spring.application.name}.yaml"
+
+  cloud:
+    nacos:
+      config:
+        import-check:
+          enabled: false
+
+
+
+redisson:
+  # redis key前缀
+  keyPrefix:
+  # 线程池数量
+  threads: 4
+  # Netty线程池数量
+  nettyThreads: 8
+  # 单节点配置
+  singleServerConfig:
+    # 客户端名称
+    clientName: x-service
+    # 最小空闲连接数
+    connectionMinimumIdleSize: 8
+    # 连接池大小
+    connectionPoolSize: 32
+    # 连接空闲超时，单位：毫秒
+    idleConnectionTimeout: 10000
+    # 命令等待超时，单位：毫秒
+    timeout: 300
+    # 发布和订阅连接池大小
+    subscriptionConnectionPoolSize: 35
+
+dubbo:
+  application:
+    name: ${spring.application.name}-dubbo
+    register-mode: instance
+    protocol: tri
+  consumer:
+    check: false
+    filter: aaa, bbb, ccc
+  protocol:
+    name: tri
+    port: 20880
+  provider:
+    filter: aaa, bbb, ccc
+
+operation-manager:
+  permission:
+    default-corporation-id: 666666
+  data-publish:
+    current-env: PROD
+    is-master: false
+    enable-check: true
+  diagnosis:
+    queryMessageTimeout: 60
+    loopStep: 1
+    timeout: 60000000
+
+
+event-hub:
+  enabled: true
+  kafka:
+    server: kafka.company.com:9092
